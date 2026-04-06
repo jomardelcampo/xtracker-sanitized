@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && !("freeQueriesRemaining" in request.resource.data.diff(resource.data).affectedKeys())
+        && !("paidQueriesRemaining" in request.resource.data.diff(resource.data).affectedKeys());
+
+      match /history/{historyId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+      }
+
+      match /watchlist/{watchId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /paymentIntents/{intentId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+      }
+    }
+  }
+}
