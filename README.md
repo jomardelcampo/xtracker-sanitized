@@ -2,6 +2,12 @@
 
 This folder is a public-safe export of the Xtracker project for GitHub upload.
 
+Documentation:
+- [privacy-policy.md](./privacy-policy.md)
+- [terms&conditions.md](./terms&conditions.md)
+- [copyright.md](./copyright.md)
+- [license.md](./license.md)
+
 Included:
 - Android app source and Gradle build files
 - Firebase Functions source
