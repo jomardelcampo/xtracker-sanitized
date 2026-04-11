@@ -8,6 +8,11 @@ Documentation:
 - [copyright.md](./copyright.md)
 - [license.md](./license.md)
 
+Public legal pages for GitHub Pages:
+- [docs/index.html](./docs/index.html)
+- [docs/privacy.html](./docs/privacy.html)
+- [docs/terms.html](./docs/terms.html)
+
 Included:
 - Android app source and Gradle build files
 - Firebase Functions source
@@ -32,3 +37,10 @@ Before building locally:
 Notes:
 - The app build script still references Firebase and optional release signing.
 - Cloud Functions secrets such as `XAI_API_KEY` must be configured in Firebase separately.
+
+GitHub Pages:
+1. Upload the contents of `github-upload/xtracker-sanitized/` to a public GitHub repository.
+2. In GitHub repository settings, enable Pages from the `main` branch and `/docs` folder.
+3. Use the generated public URLs for store submission, typically:
+   - `https://<your-github-username>.github.io/<repo-name>/privacy.html`
+   - `https://<your-github-username>.github.io/<repo-name>/terms.html`
